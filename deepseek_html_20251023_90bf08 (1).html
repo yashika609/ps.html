@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Library Pro - Complete Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --success: #4cc9f0;
+            --warning: #f8961e;
+            --danger: #e63946;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --sidebar: #2b2d42;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --online: #7209b7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1950&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--secondary);
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: background 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* Main Content */
+        main {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 30px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: rgba(43, 45, 66, 0.9);
+            color: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            height: fit-content;
+        }
+
+        .sidebar-section {
+            margin-bottom: 30px;
+        }
+
+        .sidebar-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--success);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .sidebar-links {
+            list-style: none;
+        }
+
+        .sidebar-links li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar-links a {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .sidebar-links a:hover, .sidebar-links a.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .sidebar-links i {
+            margin-right: 10px;
+            font-size: 16px;
+        }
+
+        /* Content Area */
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        /* Dashboard Cards */
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s;
+            backdrop-filter: blur(5px);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 30px;
+        }
+
+        .books-icon {
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+        }
+
+        .members-icon {
+            background: rgba(46, 204, 113, 0.1);
+            color: var(--success);
+        }
+
+        .borrowed-icon {
+            background: rgba(243, 156, 18, 0.1);
+            color: var(--warning);
+        }
+
+        .online-icon {
+            background: rgba(114, 9, 183, 0.1);
+            color: var(--online);
+        }
+
+        .stat-info h3 {
+            font-size: 1rem;
+            color: #6c757d;
+            margin-bottom: 5px;
+        }
+
+        .stat-info p {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .section-title {
+            margin: 20px 0;
+            color: white;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Content Sections */
+        .content-section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(5px);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-header h2 {
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+
+        .section-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-warning {
+            background-color: var(--warning);
+            color: white;
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        .btn-online {
+            background-color: var(--online);
+            color: white;
+        }
+
+        .btn-online:hover {
+            background-color: #5a0a95;
+        }
+
+        /* Book Cards */
+        .book-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .book-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .book-image {
+            height: 180px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+            position: relative;
+        }
+
+        .book-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .book-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .badge-physical {
+            background: var(--primary);
+        }
+
+        .badge-ebook {
+            background: var(--online);
+        }
+
+        .badge-audio {
+            background: var(--success);
+        }
+
+        .book-info {
+            padding: 15px;
+        }
+
+        .book-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 1rem;
+            color: var(--dark);
+        }
+
+        .book-author {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .book-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: #6c757d;
+            margin-bottom: 15px;
+        }
+
+        .status {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .status-available {
+            background-color: rgba(46, 204, 113, 0.1);
+            color: var(--success);
+        }
+
+        .status-borrowed {
+            background-color: rgba(243, 156, 18, 0.1);
+            color: var(--warning);
+        }
+
+        .status-online {
+            background-color: rgba(114, 9, 183, 0.1);
+            color: var(--online);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-sm {
+            padding: 8px 15px;
+            font-size: 0.85rem;
+        }
+
+        /* Online Books Section */
+        .online-books {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .online-book-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            border-left: 4px solid var(--online);
+        }
+
+        .online-book-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .online-book-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .online-book-icon {
+            font-size: 2.5rem;
+            color: var(--online);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .online-book-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            color: var(--dark);
+        }
+
+        .online-book-desc {
+            color: #6c757d;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .online-book-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: #6c757d;
+            margin-bottom: 15px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            color: var(--dark);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #6c757d;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        /* Tables */
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: var(--light);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        th {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        tbody tr:hover {
+            background: rgba(67, 97, 238, 0.05);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--secondary);
+            padding: 2rem 0;
+            margin-top: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding: 0 30px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: #6c757d;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(52, 152, 219, 0.1);
+            border-radius: 50%;
+            transition: background 0.3s;
+            color: var(--primary);
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            color: #6c757d;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .tab {
+            padding: 12px 25px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-weight: 600;
+            color: #6c757d;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                order: 2;
+            }
+            
+            .content-area {
+                order: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .stats-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .book-cards, .online-books {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-book-open"></i>
+                    <h1>Digital Library Pro</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" class="active" data-tab="dashboard">Dashboard</a></li>
+                        <li><a href="#" data-tab="books">Physical Books</a></li>
+                        <li><a href="#" data-tab="online-books">Online Books</a></li>
+                        <li><a href="#" data-tab="members">Members</a></li>
+                        <li><a href="#" data-tab="transactions">Transactions</a></li>
+                    </ul>
+                </nav>
+                <div class="user-actions">
+                    <button class="btn btn-outline"><i class="fas fa-bell"></i></button>
+                    <button class="btn btn-outline"><i class="fas fa-user"></i> Admin</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-section">
+                    <h3>Library Sections</h3>
+                    <ul class="sidebar-links">
+                        <li><a href="#" class="active" data-tab="dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+                        <li><a href="#" data-tab="books"><i class="fas fa-book"></i> Physical Books</a></li>
+                        <li><a href="#" data-tab="online-books"><i class="fas fa-laptop"></i> E-Books</a></li>
+                        <li><a href="#" data-tab="members"><i class="fas fa-users"></i> Members</a></li>
+                        <li><a href="#" data-tab="transactions"><i class="fas fa-exchange-alt"></i> Transactions</a></li>
+                        <li><a href="#" data-tab="reservations"><i class="fas fa-calendar-check"></i> Reservations</a></li>
+                    </ul>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h3>Quick Actions</h3>
+                    <ul class="sidebar-links">
+                        <li><a href="#" id="sidebarAddBook"><i class="fas fa-plus"></i> Add New Book</a></li>
+                        <li><a href="#" id="sidebarAddMember"><i class="fas fa-user-plus"></i> Add Member</a></li>
+                        <li><a href="#" id="sidebarBorrowBook"><i class="fas fa-hand-holding"></i> Borrow Book</a></li>
+                        <li><a href="#" id="sidebarReturnBook"><i class="fas fa-undo"></i> Return Book</a></li>
+                        <li><a href="#" id="sidebarAddOnlineBook"><i class="fas fa-file-import"></i> Add Online Book</a></li>
+                    </ul>
+                </div>
+                
+                <div class="sidebar-section">
+                    <h3>Categories</h3>
+                    <ul class="sidebar-links">
+                        <li><a href="#"><i class="fas fa-feather"></i> Fiction</a></li>
+                        <li><a href="#"><i class="fas fa-flask"></i> Science</a></li>
+                        <li><a href="#"><i class="fas fa-laptop-code"></i> Technology</a></li>
+                        <li><a href="#"><i class="fas fa-landmark"></i> History</a></li>
+                        <li><a href="#"><i class="fas fa-heart"></i> Romance</a></li>
+                        <li><a href="#"><i class="fas fa-dragon"></i> Fantasy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Dashboard Tab -->
+                <div id="dashboard" class="tab-content active">
+                    <!-- Stats Cards -->
+                    <div class="stats-cards">
+                        <div class="stat-card">
+                            <div class="stat-icon books-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Physical Books</h3>
+                                <p id="totalBooks">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon members-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Active Members</h3>
+                                <p id="totalMembers">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon borrowed-icon">
+                                <i class="fas fa-exchange-alt"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Books Borrowed</h3>
+                                <p id="booksBorrowed">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon online-icon">
+                                <i class="fas fa-laptop"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Online Books</h3>
+                                <p id="onlineBooks">0</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Books Section -->
+                    <div class="content-section">
+                        <div class="section-header">
+                            <h2>Recently Added Books</h2>
+                            <div class="section-actions">
+                                <button class="btn btn-primary" id="addBookBtn">
+                                    <i class="fas fa-plus"></i> Add Book
+                                </button>
+                            </div>
+                        </div>
+                        <div class="book-cards" id="recentBooks">
+                            <!-- Books will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="content-section">
+                        <div class="section-header">
+                            <h2>Quick Actions</h2>
+                        </div>
+                        <div class="action-buttons" style="justify-content: center; gap: 15px;">
+                            <button class="btn btn-primary" id="quickBorrowBtn">
+                                <i class="fas fa-hand-holding"></i> Borrow Book
+                            </button>
+                            <button class="btn btn-success" id="quickReturnBtn">
+                                <i class="fas fa-undo"></i> Return Book
+                            </button>
+                            <button class="btn btn-warning" id="quickReserveBtn">
+                                <i class="fas fa-calendar-plus"></i> Reserve Book
+                            </button>
+                            <button class="btn btn-online" id="quickOnlineBtn">
+                                <i class="fas fa-laptop"></i> Add Online Book
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Books Tab -->
+                <div id="books" class="tab-content">
+                    <div class="content-section">
+                        <div class="section-header">
+                            <h2>Physical Books Collection</h2>
+                            <div class="section-actions">
+                                <button class="btn btn-outline" id="filterBooksBtn">
+                                    <i class="fas fa-filter"></i> Filter
+                                </button>
+                                <button class="btn btn-primary" id="addBookBtn2">
+                                    <i class="fas fa-plus"></i> Add Book
+                                </button>
+                            </div>
+                        </div>
+                        <div class="book-cards" id="physicalBooks">
+                            <!-- Books will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Online Books Tab -->
+                <div id="online-books" class="tab-content">
+                    <div class="content-section">
+                        <div class="section-header">
+                            <h2>Online Books & Resources</h2>
+                            <div class="section-actions">
+                                <button class="btn btn-outline" id="sortOnlineBtn">
+                                    <i class="fas fa-sort"></i> Sort
+                                </button>
+                                <button class="btn btn-online" id="addOnlineBookBtn">
+                                    <i class="fas fa-plus"></i> Add Online Book
+                                </button>
+                            </div>
+                        </div>
+                        <div class="online-books" id="onlineBooksSection">
+                            <!-- Online books will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Members Tab -->
+                <div id="members" class="tab-content">
+                    <div class="content-section">
+                        <div class="section-header">
+                            <h2>Library Members</h2>
+                            <div class="section-actions">
+                                <button class="btn btn-primary" id="addMemberBtn">
+                                    <i class="fas fa-plus"></i> Add Member
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-container">
+                            <table id="membersTable">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Phone</th>
+                                        <th>Membership</th>
+                                        <th>Borrowed</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="membersTableBody">
+                                    <!-- Members will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transactions Tab -->
+                <div id="transactions" class="tab-content">
+                    <div class="content-section">
+                        <div class="section-header">
+                            <h2>Borrowing Transactions</h2>
+                            <div class="section-actions">
+                                <button class="btn btn-primary" id="newTransactionBtn">
+                                    <i class="fas fa-plus"></i> New Transaction
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-container">
+                            <table id="transactionsTable">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Book</th>
+                                        <th>Member</th>
+                                        <th>Borrow Date</th>
+                                        <th>Due Date</th>
+                                        <th>Status</th>
+                                        <th>Fine</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="transactionsTableBody">
+                                    <!-- Transactions will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Digital Library Pro</h3>
+                    <p>Our digital library provides access to both physical and online resources. We're committed to promoting literacy and knowledge sharing in our community through modern technology.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Physical Books Catalog</a></li>
+                        <li><a href="#">E-Books Collection</a></li>
+                        <li><a href="#">Audiobooks</a></li>
+                        <li><a href="#">Borrowing Policy</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Library Street, Bookville</li>
+                        <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                        <li><i class="fas fa-envelope"></i> info@digitallibrary.com</li>
+                        <li><i class="fas fa-clock"></i> Mon-Fri: 9am-6pm</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Digital Library Pro. All rights reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Add Book Modal -->
+    <div class="modal" id="addBookModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Book</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="addBookForm">
+                <div class="form-group">
+                    <label for="bookTitle">Book Title</label>
+                    <input type="text" id="bookTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookAuthor">Author</label>
+                    <input type="text" id="bookAuthor" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookIsbn">ISBN</label>
+                    <input type="text" id="bookIsbn" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookCategory">Category</label>
+                    <select id="bookCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="Fiction">Fiction</option>
+                        <option value="Science">Science</option>
+                        <option value="Technology">Technology</option>
+                        <option value="History">History</option>
+                        <option value="Romance">Romance</option>
+                        <option value="Fantasy">Fantasy</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="bookCopies">Number of Copies</label>
+                    <input type="number" id="bookCopies" min="1" value="1" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline close-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Book</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Member Modal -->
+    <div class="modal" id="addMemberModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add New Member</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="addMemberForm">
+                <div class="form-group">
+                    <label for="memberName">Full Name</label>
+                    <input type="text" id="memberName" required>
+                </div>
+                <div class="form-group">
+                    <label for="memberEmail">Email</label>
+                    <input type="email" id="memberEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="memberPhone">Phone</label>
+                    <input type="tel" id="memberPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="memberAddress">Address</label>
+                    <textarea id="memberAddress" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="memberType">Membership Type</label>
+                    <select id="memberType" required>
+                        <option value="Standard">Standard</option>
+                        <option value="Premium">Premium</option>
+                        <option value="Student">Student</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline close-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Member</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Online Book Modal -->
+    <div class="modal" id="addOnlineBookModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Online Book</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="addOnlineBookForm">
+                <div class="form-group">
+                    <label for="onlineBookTitle">Book Title</label>
+                    <input type="text" id="onlineBookTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="onlineBookAuthor">Author</label>
+                    <input type="text" id="onlineBookAuthor" required>
+                </div>
+                <div class="form-group">
+                    <label for="onlineBookFormat">Format</label>
+                    <select id="onlineBookFormat" required>
+                        <option value="">Select Format</option>
+                        <option value="E-Book (PDF)">E-Book (PDF)</option>
+                        <option value="E-Book (EPUB)">E-Book (EPUB)</option>
+                        <option value="Audiobook">Audiobook</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="onlineBookCategory">Category</label>
+                    <select id="onlineBookCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="Fiction">Fiction</option>
+                        <option value="Science">Science</option>
+                        <option value="Technology">Technology</option>
+                        <option value="History">History</option>
+                        <option value="Business">Business</option>
+                        <option value="Self-Help">Self-Help</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="onlineBookSize">File Size</label>
+                    <input type="text" id="onlineBookSize" placeholder="e.g., 4.2 MB" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline close-modal">Cancel</button>
+                    <button type="submit" class="btn btn-online">Add Online Book</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Borrow Book Modal -->
+    <div class="modal" id="borrowBookModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Borrow Book</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="borrowBookForm">
+                <div class="form-group">
+                    <label for="borrowBookSelect">Select Book</label>
+                    <select id="borrowBookSelect" required>
+                        <option value="">Select a Book</option>
+                        <!-- Options will be populated by JavaScript -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="borrowMemberSelect">Select Member</label>
+                    <select id="borrowMemberSelect" required>
+                        <option value="">Select a Member</option>
+                        <!-- Options will be populated by JavaScript -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="borrowDueDate">Due Date</label>
+                    <input type="date" id="borrowDueDate" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline close-modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Borrow Book</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Library Management System Data
+        let libraryData = {
+            physicalBooks: [
+                { 
+                    id: 'B001', 
+                    title: 'The Great Gatsby', 
+                    author: 'F. Scott Fitzgerald', 
+                    isbn: '978-0-7432-7356-5', 
+                    category: 'Fiction', 
+                    copies: 5, 
+                    available: 3,
+                    image: 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80',
+                    type: 'physical'
+                },
+                { 
+                    id: 'B002', 
+                    title: 'To Kill a Mockingbird', 
+                    author: 'Harper Lee', 
+                    isbn: '978-0-06-112008-4', 
+                    category: 'Fiction', 
+                    copies: 4, 
+                    available: 2,
+                    image: 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80',
+                    type: 'physical'
+                },
+                { 
+                    id: 'B003', 
+                    title: '1984', 
+                    author: 'George Orwell', 
+                    isbn: '978-0-452-28423-4', 
+                    category: 'Science Fiction', 
+                    copies: 6, 
+                    available: 4,
+                    image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80',
+                    type: 'physical'
+                }
+            ],
+            onlineBooks: [
+                { 
+                    id: 'OB001', 
+                    title: 'JavaScript: The Definitive Guide', 
+                    author: 'David Flanagan', 
+                    format: 'E-Book (PDF)', 
+                    category: 'Technology',
+                    size: '4.2 MB',
+                    pages: '1096',
+                    icon: 'fas fa-file-pdf',
+                    type: 'ebook'
+                },
+                { 
+                    id: 'OB002', 
+                    title: 'The Lean Startup', 
+                    author: 'Eric Ries', 
+                    format: 'Audiobook', 
+                    category: 'Business',
+                    size: '156 MB',
+                    duration: '6h 24m',
+                    icon: 'fas fa-headphones',
+                    type: 'audiobook'
+                },
+                { 
+                    id: 'OB003', 
+                    title: 'Sapiens: A Brief History of Humankind', 
+                    author: 'Yuval Noah Harari', 
+                    format: 'E-Book (EPUB)', 
+                    category: 'History',
+                    size: '3.8 MB',
+                    pages: '464',
+                    icon: 'fas fa-tablet-alt',
+                    type: 'ebook'
+                }
+            ],
+            members: [
+                { id: 'M001', name: 'John Smith', email: 'john.smith@email.com', phone: '(123) 456-7890', address: '123 Main St, Cityville', type: 'Premium', borrowedBooks: 2 },
+                { id: 'M002', name: 'Emma Johnson', email: 'emma.johnson@email.com', phone: '(123) 456-7891', address: '456 Oak Ave, Townsville', type: 'Standard', borrowedBooks: 1 },
+                { id: 'M003', name: 'Michael Brown', email: 'michael.brown@email.com', phone: '(123) 456-7892', address: '789 Pine Rd, Villagetown', type: 'Student', borrowedBooks: 0 }
+            ],
+            transactions: [
+                { id: 'T001', bookId: 'B001', memberId: 'M001', borrowDate: '2023-10-15', dueDate: '2023-10-29', returnDate: '', status: 'borrowed', fine: 0 },
+                { id: 'T002', bookId: 'B002', memberId: 'M002', borrowDate: '2023-10-18', dueDate: '2023-11-01', returnDate: '', status: 'borrowed', fine: 0 },
+                { id: 'T003', bookId: 'B003', memberId: 'M001', borrowDate: '2023-10-05', dueDate: '2023-10-19', returnDate: '2023-10-18', status: 'returned', fine: 0 }
+            ]
+        };
+
+        // DOM Elements
+        const tabLinks = document.querySelectorAll('nav a, .sidebar-links a');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const modals = document.querySelectorAll('.modal');
+        const closeModalBtns = document.querySelectorAll('.close-modal');
+        
+        // Buttons
+        const addBookBtn = document.getElementById('addBookBtn');
+        const addBookBtn2 = document.getElementById('addBookBtn2');
+        const addMemberBtn = document.getElementById('addMemberBtn');
+        const addOnlineBookBtn = document.getElementById('addOnlineBookBtn');
+        const newTransactionBtn = document.getElementById('newTransactionBtn');
+        const quickBorrowBtn = document.getElementById('quickBorrowBtn');
+        const quickReturnBtn = document.getElementById('quickReturnBtn');
+        const quickReserveBtn = document.getElementById('quickReserveBtn');
+        const quickOnlineBtn = document.getElementById('quickOnlineBtn');
+        
+        // Sidebar buttons
+        const sidebarAddBook = document.getElementById('sidebarAddBook');
+        const sidebarAddMember = document.getElementById('sidebarAddMember');
+        const sidebarBorrowBook = document.getElementById('sidebarBorrowBook');
+        const sidebarReturnBook = document.getElementById('sidebarReturnBook');
+        const sidebarAddOnlineBook = document.getElementById('sidebarAddOnlineBook');
+        
+        // Forms
+        const addBookForm = document.getElementById('addBookForm');
+        const addMemberForm = document.getElementById('addMemberForm');
+        const addOnlineBookForm = document.getElementById('addOnlineBookForm');
+        const borrowBookForm = document.getElementById('borrowBookForm');
+
+        // Tab Navigation
+        tabLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const tabId = link.getAttribute('data-tab');
+                
+                if (!tabId) return;
+                
+                // Update active tab link
+                tabLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                
+                // Show selected tab content
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                });
+                document.getElementById(tabId).classList.add('active');
+                
+                // Refresh data for the selected tab
+                if (tabId === 'books') {
+                    renderPhysicalBooks();
+                } else if (tabId === 'online-books') {
+                    renderOnlineBooks();
+                } else if (tabId === 'members') {
+                    renderMembersTable();
+                } else if (tabId === 'transactions') {
+                    renderTransactionsTable();
+                } else if (tabId === 'dashboard') {
+                    renderDashboard();
+                }
+            });
+        });
+
+        // Modal functionality
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'flex';
+        }
+
+        function closeAllModals() {
+            modals.forEach(modal => {
+                modal.style.display = 'none';
+            });
+        }
+
+        // Event listeners for opening modals
+        addBookBtn.addEventListener('click', () => openModal('addBookModal'));
+        addBookBtn2.addEventListener('click', () => openModal('addBookModal'));
+        addMemberBtn.addEventListener('click', () => openModal('addMemberModal'));
+        addOnlineBookBtn.addEventListener('click', () => openModal('addOnlineBookModal'));
+        newTransactionBtn.addEventListener('click', () => openModal('borrowBookModal'));
+        quickBorrowBtn.addEventListener('click', () => openModal('borrowBookModal'));
+        quickOnlineBtn.addEventListener('click', () => openModal('addOnlineBookModal'));
+        
+        // Sidebar buttons
+        sidebarAddBook.addEventListener('click', () => openModal('addBookModal'));
+        sidebarAddMember.addEventListener('click', () => openModal('addMemberModal'));
+        sidebarBorrowBook.addEventListener('click', () => openModal('borrowBookModal'));
+        sidebarAddOnlineBook.addEventListener('click', () => openModal('addOnlineBookModal'));
+
+        // Close modals
+        closeModalBtns.forEach(btn => {
+            btn.addEventListener('click', closeAllModals);
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal')) {
+                closeAllModals();
+            }
+        });
+
+        // Form submissions
+        addBookForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newBook = {
+                id: 'B' + String(libraryData.physicalBooks.length + 1).padStart(3, '0'),
+                title: document.getElementById('bookTitle').value,
+                author: document.getElementById('bookAuthor').value,
+                isbn: document.getElementById('bookIsbn').value,
+                category: document.getElementById('bookCategory').value,
+                copies: parseInt(document.getElementById('bookCopies').value),
+                available: parseInt(document.getElementById('bookCopies').value),
+                image: 'https://images.unsplash.com/photo-1541963463532-d68292c34b19?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80',
+                type: 'physical'
+            };
+            
+            libraryData.physicalBooks.push(newBook);
+            updateStats();
+            renderDashboard();
+            renderPhysicalBooks();
+            closeAllModals();
+            addBookForm.reset();
+            
+            alert('Book added successfully!');
+        });
+
+        addMemberForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newMember = {
+                id: 'M' + String(libraryData.members.length + 1).padStart(3, '0'),
+                name: document.getElementById('memberName').value,
+                email: document.getElementById('memberEmail').value,
+                phone: document.getElementById('memberPhone').value,
+                address: document.getElementById('memberAddress').value,
+                type: document.getElementById('memberType').value,
+                borrowedBooks: 0
+            };
+            
+            libraryData.members.push(newMember);
+            updateStats();
+            renderMembersTable();
+            closeAllModals();
+            addMemberForm.reset();
+            
+            alert('Member added successfully!');
+        });
+
+        addOnlineBookForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const format = document.getElementById('onlineBookFormat').value;
+            const isAudiobook = format === 'Audiobook';
+            
+            const newOnlineBook = {
+                id: 'OB' + String(libraryData.onlineBooks.length + 1).padStart(3, '0'),
+                title: document.getElementById('onlineBookTitle').value,
+                author: document.getElementById('onlineBookAuthor').value,
+                format: format,
+                category: document.getElementById('onlineBookCategory').value,
+                size: document.getElementById('onlineBookSize').value,
+                icon: isAudiobook ? 'fas fa-headphones' : 'fas fa-file-pdf',
+                type: isAudiobook ? 'audiobook' : 'ebook'
+            };
+            
+            // Add additional properties based on format
+            if (isAudiobook) {
+                newOnlineBook.duration = 'Unknown duration';
+            } else {
+                newOnlineBook.pages = 'Unknown pages';
+            }
+            
+            libraryData.onlineBooks.push(newOnlineBook);
+            updateStats();
+            renderOnlineBooks();
+            closeAllModals();
+            addOnlineBookForm.reset();
+            
+            alert('Online book added successfully!');
+        });
+
+        borrowBookForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const bookId = document.getElementById('borrowBookSelect').value;
+            const memberId = document.getElementById('borrowMemberSelect').value;
+            const dueDate = document.getElementById('borrowDueDate').value;
+            
+            // Find the book and member
+            const book = libraryData.physicalBooks.find(b => b.id === bookId);
+            const member = libraryData.members.find(m => m.id === memberId);
+            
+            if (book.available <= 0) {
+                alert('This book is not available for borrowing!');
+                return;
+            }
+            
+            // Create new transaction
+            const newTransaction = {
+                id: 'T' + String(libraryData.transactions.length + 1).padStart(3, '0'),
+                bookId: bookId,
+                memberId: memberId,
+                borrowDate: new Date().toISOString().split('T')[0],
+                dueDate: dueDate,
+                returnDate: '',
+                status: 'borrowed',
+                fine: 0
+            };
+            
+            // Update book availability and member's borrowed count
+            book.available--;
+            member.borrowedBooks++;
+            
+            libraryData.transactions.push(newTransaction);
+            updateStats();
+            renderTransactionsTable();
+            renderDashboard();
+            renderPhysicalBooks();
+            renderMembersTable();
+            closeAllModals();
+            borrowBookForm.reset();
+            
+            alert('Book borrowed successfully!');
+        });
+
+        // Quick action buttons
+        quickReturnBtn.addEventListener('click', () => {
+            alert('Return book functionality would open a return modal');
+        });
+
+        quickReserveBtn.addEventListener('click', () => {
+            alert('Reserve book functionality would open a reservation modal');
+        });
+
+        // Helper functions
+        function updateStats() {
+            document.getElementById('totalBooks').textContent = libraryData.physicalBooks.length;
+            document.getElementById('totalMembers').textContent = libraryData.members.length;
+            document.getElementById('onlineBooks').textContent = libraryData.onlineBooks.length;
+            
+            const borrowedCount = libraryData.transactions.filter(t => t.status === 'borrowed').length;
+            document.getElementById('booksBorrowed').textContent = borrowedCount;
+        }
+
+        function renderDashboard() {
+            // Show the 6 most recently added books
+            const recentBooks = [...libraryData.physicalBooks].slice(-6);
+            renderBookCards(recentBooks, 'recentBooks');
+        }
+
+        function renderPhysicalBooks() {
+            renderBookCards(libraryData.physicalBooks, 'physicalBooks');
+        }
+
+        function renderBookCards(books, containerId) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            
+            books.forEach(book => {
+                const status = book.available > 0 ? 'Available' : 'Borrowed';
+                const statusClass = book.available > 0 ? 'status-available' : 'status-borrowed';
+                const badgeClass = 'badge-physical';
+                
+                const card = document.createElement('div');
+                card.className = 'book-card';
+                card.innerHTML = `
+                    <div class="book-image">
+                        <img src="${book.image}" alt="${book.title}">
+                        <span class="book-badge ${badgeClass}">Physical</span>
+                    </div>
+                    <div class="book-info">
+                        <div class="book-title">${book.title}</div>
+                        <div class="book-author">${book.author}</div>
+                        <div class="book-meta">
+                            <span>${book.category}</span>
+                            <span class="status ${statusClass}">${status}</span>
+                        </div>
+                        <div class="action-buttons">
+                            <button class="btn btn-primary btn-sm" onclick="viewBook('${book.id}')">View</button>
+                            ${book.available > 0 ? 
+                                `<button class="btn btn-success btn-sm" onclick="borrowBook('${book.id}')">Borrow</button>` : 
+                                `<button class="btn btn-warning btn-sm" onclick="returnBook('${book.id}')">Return</button>`
+                            }
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function renderOnlineBooks() {
+            const container = document.getElementById('onlineBooksSection');
+            container.innerHTML = '';
+            
+            libraryData.onlineBooks.forEach(book => {
+                const card = document.createElement('div');
+                card.className = 'online-book-card';
+                
+                let metaInfo = '';
+                if (book.type === 'ebook') {
+                    metaInfo = `<div class="online-book-meta">
+                        <span><i class="fas fa-file"></i> ${book.format}</span>
+                        <span><i class="fas fa-weight-hanging"></i> ${book.size}</span>
+                    </div>
+                    <div class="online-book-meta">
+                        <span><i class="fas fa-copy"></i> ${book.pages} pages</span>
+                    </div>`;
+                } else {
+                    metaInfo = `<div class="online-book-meta">
+                        <span><i class="fas fa-headphones"></i> ${book.format}</span>
+                        <span><i class="fas fa-weight-hanging"></i> ${book.size}</span>
+                    </div>
+                    <div class="online-book-meta">
+                        <span><i class="fas fa-clock"></i> ${book.duration}</span>
+                    </div>`;
+                }
+                
+                card.innerHTML = `
+                    <div class="online-book-content">
+                        <div class="online-book-icon">
+                            <i class="${book.icon}"></i>
+                        </div>
+                        <div class="online-book-title">${book.title}</div>
+                        <div class="online-book-author">${book.author}</div>
+                        <div class="online-book-desc">Category: ${book.category}</div>
+                        ${metaInfo}
+                        <div class="action-buttons">
+                            <button class="btn btn-online btn-sm" onclick="readOnline('${book.id}')">
+                                <i class="fas fa-external-link-alt"></i> Access
+                            </button>
+                            <button class="btn btn-outline btn-sm" onclick="downloadBook('${book.id}')">
+                                <i class="fas fa-download"></i> Download
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function renderMembersTable() {
+            const tableBody = document.getElementById('membersTableBody');
+            tableBody.innerHTML = '';
+            
+            libraryData.members.forEach(member => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${member.id}</td>
+                    <td>${member.name}</td>
+                    <td>${member.email}</td>
+                    <td>${member.phone}</td>
+                    <td>${member.type}</td>
+                    <td>${member.borrowedBooks}</td>
+                    <td class="action-buttons">
+                        <button class="btn btn-primary btn-sm" onclick="viewMember('${member.id}')">View</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteMember('${member.id}')">Delete</button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        function renderTransactionsTable() {
+            const tableBody = document.getElementById('transactionsTableBody');
+            tableBody.innerHTML = '';
+            
+            libraryData.transactions.forEach(transaction => {
+                const book = libraryData.physicalBooks.find(b => b.id === transaction.bookId);
+                const member = libraryData.members.find(m => m.id === transaction.memberId);
+                
+                let statusClass = 'status-available';
+                if (transaction.status === 'borrowed') statusClass = 'status-borrowed';
+                if (transaction.status === 'overdue') statusClass = 'status-borrowed';
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${transaction.id}</td>
+                    <td>${book.title}</td>
+                    <td>${member.name}</td>
+                    <td>${transaction.borrowDate}</td>
+                    <td>${transaction.dueDate}</td>
+                    <td><span class="status ${statusClass}">${transaction.status}</span></td>
+                    <td>$${transaction.fine.toFixed(2)}</td>
+                    <td class="action-buttons">
+                        ${transaction.status !== 'returned' ? 
+                            `<button class="btn btn-success btn-sm" onclick="returnTransaction('${transaction.id}')">Return</button>` : 
+                            `<button class="btn btn-primary btn-sm" onclick="viewTransaction('${transaction.id}')">View</button>`
+                        }
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Populate borrow book modal
+        function populateBorrowModal() {
+            const bookSelect = document.getElementById('borrowBookSelect');
+            const memberSelect = document.getElementById('borrowMemberSelect');
+            
+            // Clear previous options
+            bookSelect.innerHTML = '<option value="">Select a Book</option>';
+            memberSelect.innerHTML = '<option value="">Select a Member</option>';
+            
+            // Add available books
+            libraryData.physicalBooks.filter(book => book.available > 0).forEach(book => {
+                const option = document.createElement('option');
+                option.value = book.id;
+                option.textContent = `${book.title} by ${book.author}`;
+                bookSelect.appendChild(option);
+            });
+            
+            // Add members
+            libraryData.members.forEach(member => {
+                const option = document.createElement('option');
+                option.value = member.id;
+                option.textContent = `${member.name} (${member.id})`;
+                memberSelect.appendChild(option);
+            });
+            
+            // Set default due date to 14 days from now
+            const dueDate = new Date();
+            dueDate.setDate(dueDate.getDate() + 14);
+            document.getElementById('borrowDueDate').value = dueDate.toISOString().split('T')[0];
+        }
+
+        // Action functions
+        function viewBook(bookId) {
+            const book = libraryData.physicalBooks.find(b => b.id === bookId);
+            alert(`Book Details:\n\nTitle: ${book.title}\nAuthor: ${book.author}\nISBN: ${book.isbn}\nCategory: ${book.category}\nTotal Copies: ${book.copies}\nAvailable: ${book.available}`);
+        }
+
+        function borrowBook(bookId) {
+            // For simplicity, we'll just process a transaction with the first member
+            if (libraryData.members.length === 0) {
+                alert('No members available. Please add a member first.');
+                return;
+            }
+            
+            const book = libraryData.physicalBooks.find(b => b.id === bookId);
+            const memberId = libraryData.members[0].id;
+            const dueDate = new Date();
+            dueDate.setDate(dueDate.getDate() + 14);
+            
+            // Create new transaction
+            const newTransaction = {
+                id: 'T' + String(libraryData.transactions.length + 1).padStart(3, '0'),
+                bookId: bookId,
+                memberId: memberId,
+                borrowDate: new Date().toISOString().split('T')[0],
+                dueDate: dueDate.toISOString().split('T')[0],
+                returnDate: '',
+                status: 'borrowed',
+                fine: 0
+            };
+            
+            // Update book availability and member's borrowed count
+            book.available--;
+            libraryData.members[0].borrowedBooks++;
+            
+            libraryData.transactions.push(newTransaction);
+            updateStats();
+            renderDashboard();
+            renderPhysicalBooks();
+            renderTransactionsTable();
+            
+            alert(`Book "${book.title}" borrowed by ${libraryData.members[0].name}`);
+        }
+
+        function returnBook(bookId) {
+            // Find the transaction for this book that hasn't been returned
+            const transaction = libraryData.transactions.find(t => 
+                t.bookId === bookId && t.status !== 'returned'
+            );
+            
+            if (transaction) {
+                returnTransaction(transaction.id);
+            }
+        }
+
+        function returnTransaction(transactionId) {
+            const transaction = libraryData.transactions.find(t => t.id === transactionId);
+            const book = libraryData.physicalBooks.find(b => b.id === transaction.bookId);
+            const member = libraryData.members.find(m => m.id === transaction.memberId);
+            
+            // Update transaction
+            transaction.returnDate = new Date().toISOString().split('T')[0];
+            transaction.status = 'returned';
+            
+            // Update book and member
+            book.available++;
+            member.borrowedBooks--;
+            
+            updateStats();
+            renderDashboard();
+            renderPhysicalBooks();
+            renderMembersTable();
+            renderTransactionsTable();
+            
+            alert(`Book "${book.title}" returned by ${member.name}`);
+        }
+
+        function viewMember(memberId) {
+            const member = libraryData.members.find(m => m.id === memberId);
+            alert(`Member Details:\n\nName: ${member.name}\nEmail: ${member.email}\nPhone: ${member.phone}\nAddress: ${member.address}\nMembership Type: ${member.type}\nBorrowed Books: ${member.borrowedBooks}`);
+        }
+
+        function deleteMember(memberId) {
+            const member = libraryData.members.find(m => m.id === memberId);
+            
+            if (member.borrowedBooks > 0) {
+                alert('Cannot delete member with borrowed books. Please return all books first.');
+                return;
+            }
+            
+            if (confirm(`Are you sure you want to delete member ${member.name}?`)) {
+                libraryData.members = libraryData.members.filter(m => m.id !== memberId);
+                updateStats();
+                renderMembersTable();
+                alert('Member deleted successfully!');
+            }
+        }
+
+        function viewTransaction(transactionId) {
+            const transaction = libraryData.transactions.find(t => t.id === transactionId);
+            const book = libraryData.physicalBooks.find(b => b.id === transaction.bookId);
+            const member = libraryData.members.find(m => m.id === transaction.memberId);
+            
+            alert(`Transaction Details:\n\nID: ${transaction.id}\nBook: ${book.title}\nMember: ${member.name}\nBorrow Date: ${transaction.borrowDate}\nDue Date: ${transaction.dueDate}\nReturn Date: ${transaction.returnDate || 'Not returned'}\nStatus: ${transaction.status}\nFine: $${transaction.fine.toFixed(2)}`);
+        }
+
+        function readOnline(bookId) {
+            const book = libraryData.onlineBooks.find(b => b.id === bookId);
+            alert(`Opening "${book.title}" for online reading...`);
+        }
+
+        function downloadBook(bookId) {
+            const book = libraryData.onlineBooks.find(b => b.id === bookId);
+            alert(`Downloading "${book.title}"...`);
+        }
+
+        // Initialize the application
+        function init() {
+            updateStats();
+            renderDashboard();
+            renderPhysicalBooks();
+            renderOnlineBooks();
+            renderMembersTable();
+            renderTransactionsTable();
+            
+            // Set up event listener for borrow modal opening
+            document.getElementById('borrowBookModal').addEventListener('click', (e) => {
+                if (e.target.id === 'borrowBookModal') {
+                    populateBorrowModal();
+                }
+            });
+            
+            // Also populate when the modal is opened via button
+            const borrowModalTriggers = document.querySelectorAll('[data-target="borrowBookModal"], #quickBorrowBtn, #sidebarBorrowBook');
+            borrowModalTriggers.forEach(trigger => {
+                trigger.addEventListener('click', populateBorrowModal);
+            });
+        }
+
+        // Start the application
+        init();
+    </script>
+</body>
+</html>
